@@ -201,3 +201,25 @@ export async function listCatalogItemHistory(itemId: string) {
   const changes = await (await database()).getAllFromIndex("history", "itemId", itemId);
   return changes.sort((a, b) => b.id - a.id).slice(0, 50);
 }
+
+/** Creates a catalog together with its codes, or fills an empty one: both or neither. */
+export async function createCatalogWithItems(
+  catalog: { id: string | null; name: string; fieldIds: string[] },
+  entries: CatalogEntry[],
+): Promise<void> {
+  if (catalog.id) {
+    await importCatalogItems(catalog.id, entries);
+    return;
+  }
+  // A retired catalog keeps its name, so the new one gets a number.
+  const names = new Set((await listCatalogs()).map((item) => item.name));
+  let name = catalog.name;
+  for (let index = 2; names.has(name); index += 1) name = `${catalog.name} ${index}`;
+  const id = await saveCatalog({ id: null, name, fieldIds: catalog.fieldIds, status: "active" });
+  try {
+    await importCatalogItems(id, entries);
+  } catch (error) {
+    await (await database()).delete("catalogs", id);
+    throw error;
+  }
+}

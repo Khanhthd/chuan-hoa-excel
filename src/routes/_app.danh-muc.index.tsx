@@ -102,8 +102,9 @@ function CatalogsPage() {
           <div>
             <h2 className="font-semibold">Danh mục gợi ý cho Bravo</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Chọn một danh mục để tạo, rồi nhập mã từ Excel. Khi chuẩn hoá, mã trong tệp sẽ được
-              đổi sang mã chuẩn.
+              Khi bạn tải tệp Bravo lên, app tự nhận diện mã và tên để tạo các danh mục này. Bạn
+              cũng có thể chọn một danh mục dưới đây rồi nhập mã từ Excel. Khi chuẩn hoá, mã trong
+              tệp sẽ được đổi sang mã chuẩn.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

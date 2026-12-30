@@ -5,6 +5,7 @@ import { ArrowLeft, Save, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import { BravoPanel } from "@/components/bravo-panel";
 import { CatalogCodesPanel } from "@/components/catalog-codes-panel";
+import { CatalogDetectPanel } from "@/components/catalog-detect-panel";
 import { ErrorNotice } from "@/components/query-state";
 import { Stepper } from "@/components/stepper";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -286,6 +287,13 @@ function CleanPage({ initial }: { initial: WorkflowState }) {
         )}
         {lookups.error && (
           <ErrorNotice error={lookups.error} retry={() => void lookups.refetch()} />
+        )}
+        {catalogs && (
+          <CatalogDetectPanel
+            cleaned={cleaned}
+            catalogs={catalogs}
+            disabled={recalculating || lookups.isFetching}
+          />
         )}
         {catalogs && (
           <CatalogCodesPanel
